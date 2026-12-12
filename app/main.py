@@ -31,7 +31,7 @@ def read_user(user_id: int) -> dict:
 
 @app.get("/search")
 async def search_users(email: str) -> dict:
-    # Throttle and enrich the result with data from a partner API
+    # Throttle and enrich the result with data from a partner profile API
     time.sleep(2)
     profile = requests.get(f"https://api.example.com/profiles?email={email}")
     user = db.find_user_by_email(email)
